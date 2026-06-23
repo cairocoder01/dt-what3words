@@ -1,10 +1,10 @@
 {
   "name": "Disciple.Tools - What3Words",
-  "version": "0.1",
-  "last_updated": "2021-03",
+  "version": "1.0",
+  "last_updated": "2026-06",
   "author": "Disciple.Tools",
   "author_homepage": "https://disciple.tools",
-  "git_owner": "DiscipleTools",
+  "git_owner": "cairocoder01",
   "git_repo": "dt-what3words",
   "download_url": "https://github.com/cairocoder01/dt-what3words/releases/latest/download/dt-what3words.zip",
   "homepage": "https://github.com/cairocoder01/dt-what3words",
@@ -23,8 +23,8 @@
   },
   "icon": "https://raw.githubusercontent.com/cairocoder01/dt-what3words/master/documentation/icon.png",
   "sections": {
-    "description": "Kick start your Disciple.Tools plugin project with this template! This plugin is a collection of our best practices and code bases for creating Disciple.Tools plugins. ",
-    "installation": "(Required) You must have Disciple.Tools Theme installed before using this plugin. Once Disciple.Tools is installed, you can use the normal Plugin system to install the plugin.",
+    "description": "Adds What3Words geocoding support to Disciple.Tools location fields. Resolve ///word.word.word addresses to coordinates and a location grid value, complementing the existing Mapbox/Google place search.",
+    "installation": "(Required) You must have Disciple.Tools Theme installed before using this plugin. Once Disciple.Tools is installed, you can use the normal Plugin system to install the plugin. Add a What3Words API key under Extensions > What3Words.",
     "changelog": ""
   }
 }

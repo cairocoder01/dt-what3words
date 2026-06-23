@@ -5,7 +5,7 @@
  * Description: Adds What3Words geocoding support to Disciple.Tools location fields.
  * Text Domain: dt-what3words
  * Domain Path: /languages
- * Version:  0.1
+ * Version:  1.0
  * Author URI: https://github.com/DiscipleTools
  * GitHub Plugin URI: https://github.com/cairocoder01/dt-what3words
  * Requires at least: 4.7.0
@@ -21,6 +21,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+
+define( 'DT_WHAT3WORDS_VERSION', '1.0' );
+define( 'DT_WHAT3WORDS_PATH', plugin_dir_path( __FILE__ ) );
+define( 'DT_WHAT3WORDS_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Gets the instance of the `DT_What3Words` class.
@@ -87,14 +91,22 @@ class DT_What3Words {
     private function __construct() {
         $is_rest = dt_is_rest();
 
+        // What3Words API wrapper (used by both the REST proxy and the admin settings test)
+        require_once( DT_WHAT3WORDS_PATH . 'includes/what3words-api.php' );
+
         // REST API endpoints: What3Words geocoding proxy (keeps the API key server-side)
         if ( $is_rest && strpos( dt_get_url_path(), 'dt-what3words' ) !== false ) {
-            require_once( 'rest-api/rest-api.php' );
+            require_once( DT_WHAT3WORDS_PATH . 'rest-api/rest-api.php' );
         }
 
         // Admin settings page (What3Words API key)
         if ( is_admin() ) {
-            require_once( 'admin/admin-menu-and-tabs.php' );
+            require_once( DT_WHAT3WORDS_PATH . 'admin/admin-menu-and-tabs.php' );
+        }
+
+        // Front-end: override location-field geocoding with What3Words (only when a key is set)
+        if ( ! is_admin() && ! $is_rest ) {
+            require_once( DT_WHAT3WORDS_PATH . 'includes/location-field.php' );
         }
 
         // Localization
@@ -280,20 +292,20 @@ if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
  * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
  */
 add_action( 'plugins_loaded', function (){
-   if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
-       // Check for plugin updates
-       if ( ! class_exists( 'Puc_v4_Factory' ) ) {
-           if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
-               require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
-           }
-       }
-       if ( class_exists( 'Puc_v4_Factory' ) ){
-           Puc_v4_Factory::buildUpdateChecker(
-               'https://raw.githubusercontent.com/cairocoder01/dt-what3words/master/version-control.json',
-               __FILE__,
-               'dt-what3words'
-           );
+    if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
+        // Check for plugin updates
+        if ( ! class_exists( 'Puc_v4_Factory' ) ) {
+            if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
+                require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
+            }
+        }
+        if ( class_exists( 'Puc_v4_Factory' ) ){
+            Puc_v4_Factory::buildUpdateChecker(
+                'https://raw.githubusercontent.com/cairocoder01/dt-what3words/master/version-control.json',
+                __FILE__,
+                'dt-what3words'
+            );
 
-       }
-   }
+        }
+    }
 } );
